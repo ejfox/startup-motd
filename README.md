@@ -40,6 +40,8 @@ Flags:
 
 If you don’t want to hit the example APIs, set `MOTD_ENABLE_STATS=0` or point `MOTD_STATS_CMD` at your own source.
 
+Note: on a clean system without optional tools, sections simply skip (you’ll just see the header/footer). That’s normal—enable modules as you add providers.
+
 ## Make it feel like a plugin
 - Keep the project in `~/.config` or `~/code`, and symlink `bin/startup-motd` into your `$PATH`.
 - Expose aliases: `alias motd='startup-motd'`.
