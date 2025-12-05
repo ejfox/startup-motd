@@ -6,8 +6,8 @@ Fast, configurable terminal startup inspired by the original `~/.startup.sh`. Mo
 ```bash
 git clone <repo-url> startup-motd
 cd startup-motd
-./bin/startup-motd --check   # see which modules will run
-./bin/startup-motd           # render MOTD once
+./install.sh                 # copies config + symlink + runs --check
+startup-motd                 # render MOTD once (after install)
 ```
 
 To load at shell start, add to `~/.zshrc` or `~/.bashrc`:
