@@ -31,7 +31,7 @@ Flags:
 - `--no-color` disable ANSI
 
 ## Modules & providers
-- Stats: default pulls monkeytype/rescuetime (`curl`+`jq` required). Set `MOTD_STATS_CMD="your-stats-command"` or disable with `MOTD_ENABLE_STATS=0`.
+- Stats: no network default; set `MOTD_STATS_CMD="your-stats-command"` (e.g., `echo \"85 WPM • 3.2h\"`) or disable with `MOTD_ENABLE_STATS=0`.
 - Tasks: default uses `things-cli today`. If you don’t use Things, set `MOTD_TASKS_CMD="todoist list"` (or any command) or disable via `MOTD_ENABLE_TASKS=0`. LLM prioritization uses `MOTD_TASKS_LLM_CMD`.
 - Calendar: default uses `icalBuddy`. For non-Apple setups, set `MOTD_CALENDAR_CMD="icalendar_cli eventsToday"` or disable with `MOTD_ENABLE_CALENDAR=0`.
 - Repos: scans `MOTD_REPO_ROOTS` (space-separated) for git repos and sorts by last commit.

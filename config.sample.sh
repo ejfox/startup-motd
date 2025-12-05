@@ -35,7 +35,7 @@
 # MOTD_REPO_LIMIT=3
 
 # Commands (override defaults)
-# MOTD_STATS_CMD=""
+# MOTD_STATS_CMD=""  # e.g., MOTD_STATS_CMD='echo "85 WPM • 3.2h productive"'
 # MOTD_TASKS_CMD=""
 # MOTD_CALENDAR_CMD=""
 # MOTD_EMAIL_CMD="$HOME/.email-summary.sh"

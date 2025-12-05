@@ -291,26 +291,8 @@ motd_fetch_stats() {
 }
 
 motd_default_stats() {
-  [ "$ONLINE" -eq 0 ] || return 0
-  command -v curl >/dev/null 2>&1 || return 0
-  command -v jq >/dev/null 2>&1 || return 0
-
-  local mt
-  mt=$(motd_run_timeout 1 curl -fsSL https://ejfox.com/api/monkeytype | jq -r '.typingStats.bestWPM // empty') || true
-  local rt
-  rt=$(motd_run_timeout 1 curl -fsSL https://ejfox.com/api/rescuetime | jq -r '.week.categories[] | select(.productivity == 2) | .time.hoursDecimal' | awk '{sum+=$1} END {if (sum>0) printf "%.1fh", sum}') || true
-
-  local stats=""
-  [ -n "$mt" ] && stats="$mt WPM"
-  if [ -n "$rt" ]; then
-    if [ -n "$stats" ]; then
-      stats="$stats • $rt productive"
-    else
-      stats="$rt productive"
-    fi
-  fi
-
-  echo "$stats"
+  # No default remote source; configure via MOTD_STATS_CMD.
+  return 0
 }
 
 motd_fetch_tasks() {
