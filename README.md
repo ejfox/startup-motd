@@ -1,6 +1,6 @@
 # startup-motd (modular MOTD)
 
-Fast, configurable terminal startup inspired by the original `~/.startup.sh`. Modules run in parallel with caching, optional LLM bits, and graceful fallbacks.
+Fast, configurable terminal startup inspired by the original `~/.startup.sh`. Modules run in parallel with caching, optional LLM bits, and graceful fallbacks. Defaults are safe (skip when deps are missing), and every data source can be swapped for your own commands.
 
 ## Quick start
 ```bash
@@ -37,6 +37,8 @@ Flags:
 - Repos: scans `MOTD_REPO_ROOTS` (space-separated) for git repos and sorts by last commit.
 - Email: default runs `~/.email-summary.sh`; set `MOTD_EMAIL_CMD="your-email-summary"` or disable via `MOTD_ENABLE_EMAIL=0`.
 - Oracle: optional; uses cached sections and `MOTD_ORACLE_LLM_CMD` when online. Disable with `MOTD_ENABLE_ORACLE=0`.
+
+If you don’t want to hit the example APIs, set `MOTD_ENABLE_STATS=0` or point `MOTD_STATS_CMD` at your own source.
 
 ## Make it feel like a plugin
 - Keep the project in `~/.config` or `~/code`, and symlink `bin/startup-motd` into your `$PATH`.
